@@ -49,8 +49,8 @@ public class PlayerDeathListener implements Listener {
 			} else {
 				
 				e.setDeathMessage(null);
-				Bukkit.broadcastMessage("§e" + e.getEntity().getName() + " §7wurde von §e" + e.getEntity().getKiller().getName() + " §7get§tet");
-				Discord.sendBroadcast(e.getEntity().getName() + " wurde von " + e.getEntity().getKiller().getName() + " get§tet");
+				Bukkit.broadcastMessage("§e" + e.getEntity().getName() + " §7wurde von §e" + e.getEntity().getKiller().getName() + " §7getötet");
+				Discord.sendBroadcast(e.getEntity().getName() + " wurde von " + e.getEntity().getKiller().getName() + " getötet");
 				
 			}
 			
@@ -81,8 +81,8 @@ public class PlayerDeathListener implements Listener {
 					double unterschied = vorher - nacher;
 					Integer unterschiedint = (int) unterschied;
 					
-					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + e.getEntity().getName() + " §3um §e" + unterschiedint + " §3Bl§cke innerhalb von §e10 §3Minuten verkleinert");
-					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + e.getEntity().getName() + " um " + unterschiedint + " Bl§cke innerhalb von 10 Minuten verkleinert");
+					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + e.getEntity().getName() + " §3um §e" + unterschiedint + " §3Blöcke innerhalb von §e10 §3Minuten verkleinert");
+					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + e.getEntity().getName() + " um " + unterschiedint + " Blöcke innerhalb von 10 Minuten verkleinert");
 					
 					for(World worlds : Bukkit.getWorlds()) {
 						

@@ -73,7 +73,7 @@ public class Restore implements CommandExecutor {
 						
 					} else {
 						
-						sender.sendMessage("§cUng§ltige Inventory-ID");
+						sender.sendMessage("§cUngültige Inventory-ID");
 						
 					}
 					

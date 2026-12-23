@@ -22,13 +22,13 @@ public class Finish implements CommandExecutor {
 				
 				plugin.getConfig().set("setup", true);
 				plugin.saveConfig();
-				sender.sendMessage("§cDer Server ist jetzt nur noch f§r Projektleiter zug§nglich");
+				sender.sendMessage("§cDer Server ist jetzt nur noch für Projektleiter zugänglich");
 				
 			} else {
 				
 				plugin.getConfig().set("setup", false);
 				plugin.saveConfig();
-				sender.sendMessage("§aDer Server ist jetzt f§r alle zug§nglich");
+				sender.sendMessage("§aDer Server ist jetzt für alle zugänglich");
 				
 			}
 			

@@ -27,7 +27,7 @@ public class EntityDamageByEntityListener implements Listener {
 	        	
 	    	    e.setCancelled(true);
 	    	    Player p = (Player) fishhook.getShooter();
-	    	    p.sendMessage("§cDu darfst mit einer Angel kein Schaden hinzuf§gen");
+	    	    p.sendMessage("§cDu darfst mit einer Angel kein Schaden hinzufügen");
 	    	    
 	        }
 	    }

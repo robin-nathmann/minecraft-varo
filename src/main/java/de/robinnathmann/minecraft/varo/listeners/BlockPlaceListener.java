@@ -162,7 +162,7 @@ public class BlockPlaceListener implements Listener {
 			
 			
 			
-			Inventory chestsave = Bukkit.createInventory(null, 27, "§6M§chtest du die Kiste sichern?");
+			Inventory chestsave = Bukkit.createInventory(null, 27, "§6Möchtest du die Kiste sichern?");
 
 			ItemStack ja = new ItemStack(Material.EMERALD_BLOCK, 1);
 			ItemMeta jaim = (ItemMeta) ja.getItemMeta();

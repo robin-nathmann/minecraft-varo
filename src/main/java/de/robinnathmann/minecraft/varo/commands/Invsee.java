@@ -48,7 +48,7 @@ public class Invsee implements CommandExecutor {
 					
 				} else {
 					
-					p.sendMessage("§cDu kannst diesen Befehl nur mit den Spectator Account ausf§hren");
+					p.sendMessage("§cDu kannst diesen Befehl nur mit den Spectator Account ausführen");
 					
 				}
 				

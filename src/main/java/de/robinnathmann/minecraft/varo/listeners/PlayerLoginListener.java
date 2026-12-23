@@ -23,7 +23,7 @@ public class PlayerLoginListener implements Listener {
 		
 		if(plugin.getConfig().getBoolean("setup") == true & (!e.getPlayer().hasPermission("varo.admin")) & (!e.getPlayer().getUniqueId().toString().equals(plugin.getConfig().getString("spectatoruuid")))) {
 			
-			e.disallow(null, "§4Der Server ist momentan nur f§r Projektleiter zug§nglich");
+			e.disallow(null, "§4Der Server ist momentan nur für Projektleiter zugänglich");
 			
 		} else {
 				
@@ -31,7 +31,7 @@ public class PlayerLoginListener implements Listener {
 					
 					List<String> bannreason = plugin.getConfig().getStringList("gebannt." + e.getPlayer().getUniqueId().toString());
 
-					e.disallow(null, "§cDu wurdest vom Projekt §4AUSGESCHLOSSEN\n\n§e" + bannreason.get(0).replace("_", " ") + "\n\n§3Regelverstoߧ7:\n§c" + bannreason.get(1).replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
+					e.disallow(null, "§cDu wurdest vom Projekt §4AUSGESCHLOSSEN\n\n§e" + bannreason.get(0).replace("_", " ") + "\n\n§3Regelverstoß§7:\n§c" + bannreason.get(1).replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
 					
 				} else {
 					
@@ -81,7 +81,7 @@ public class PlayerLoginListener implements Listener {
 									
 									if(Main.onlinetimeatday.containsKey(e.getPlayer().getName()) && Main.onlinetimeatday.get(e.getPlayer().getName()) > 35999) {
 										
-										e.disallow(null, "§4Du hast die Maximale Onlinezeit von §e30 §4Minuten §berschritten\n\n§aDu kannst Morgen weiterspielen");
+										e.disallow(null, "§4Du hast die Maximale Onlinezeit von §e30 §4Minuten überschritten\n\n§aDu kannst Morgen weiterspielen");
 										
 									}
 									

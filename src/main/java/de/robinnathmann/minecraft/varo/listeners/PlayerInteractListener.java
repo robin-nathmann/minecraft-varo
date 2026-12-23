@@ -175,7 +175,7 @@ public class PlayerInteractListener implements Listener {
 							}
 
 							p.playSound(p.getLocation(), Sound.NOTE_PLING, 1, 1);
-							p.sendMessage("§aDu hast diese Kiste zuf§llig generiert");
+							p.sendMessage("§aDu hast diese Kiste zufällig generiert");
 
 						}
 
@@ -212,7 +212,7 @@ public class PlayerInteractListener implements Listener {
 
 									if (Main.savedchest.get(loc).equals(p.getScoreboard().getPlayerTeam(p).getName().toString())) {
 
-										p.sendMessage("§aDu hast deine Teamkiste ge§ffnet");
+										p.sendMessage("§aDu hast deine Teamkiste geöffnet");
 
 									} else {
 

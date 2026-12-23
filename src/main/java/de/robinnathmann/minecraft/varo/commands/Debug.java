@@ -44,8 +44,8 @@ public class Debug implements CommandExecutor {
 							double unterschied = vorher - nacher;
 							Integer unterschiedint = (int) unterschied;
 							
-							Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + "DEBUG" + " §3um §e" + unterschiedint + " §3Bl§cke innerhalb von §e10 §3Minuten verkleinert");
-							Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + "DEBUG" + " um " + unterschiedint + " Bl§cke innerhalb von 10 Minuten verkleinert");
+							Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + "DEBUG" + " §3um §e" + unterschiedint + " §3Blöcke innerhalb von §e10 §3Minuten verkleinert");
+							Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + "DEBUG" + " um " + unterschiedint + " Blöcke innerhalb von 10 Minuten verkleinert");
 							
 							for(World worlds : Bukkit.getWorlds()) {
 								
@@ -165,7 +165,7 @@ public class Debug implements CommandExecutor {
 								}
 								
 							} catch (NumberFormatException nfe) {
-								sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Bl§cke>");
+								sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Blöcke>");
 							}
 							
 

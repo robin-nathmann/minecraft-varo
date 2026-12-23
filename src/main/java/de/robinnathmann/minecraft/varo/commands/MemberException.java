@@ -32,7 +32,7 @@ public class MemberException implements CommandExecutor {
 							plugin.getConfig().set("member", member);
 							plugin.saveConfig();
 							
-							sender.sendMessage("§aDu hast den Spieler §e" + args[1] + " §aals Ausnahme hinzugef§gt");					
+							sender.sendMessage("§aDu hast den Spieler §e" + args[1] + " §aals Ausnahme hinzugefügt");					
 						} catch (Exception e) {
 							sender.sendMessage("§cDiesen Minecraft Account gibt es nicht");
 						}

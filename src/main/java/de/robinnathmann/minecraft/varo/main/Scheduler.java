@@ -63,8 +63,8 @@ public class Scheduler {
 					double unterschied = vorher - nacher;
 					Integer unterschiedint = (int) unterschied;
 					
-					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + Main.worldborderqueueplayer.get(max) + " §3um §e" + unterschiedint + " §3Bl§cke innerhalb von §e10 §3Minuten verkleinert");
-					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + Main.worldborderqueueplayer.get(max) + " um " + unterschiedint + " Bl§cke innerhalb von 10 Minuten verkleinert");
+					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + Main.worldborderqueueplayer.get(max) + " §3um §e" + unterschiedint + " §3Blöcke innerhalb von §e10 §3Minuten verkleinert");
+					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + Main.worldborderqueueplayer.get(max) + " um " + unterschiedint + " Blöcke innerhalb von 10 Minuten verkleinert");
 					
 					Main.worldborderqueue.remove(max);
 					Main.currentbordervalue = max;
@@ -295,9 +295,9 @@ public class Scheduler {
 					
 					if(Main.openplayer.containsKey(players)) {
 						
-						if(!players.getOpenInventory().getTitle().equals("§6M§chtest du die Kiste sichern?")) {
+						if(!players.getOpenInventory().getTitle().equals("§6Möchtest du die Kiste sichern?")) {
 							
-							Inventory chestsave = Bukkit.createInventory(null, 27, "§6M§chtest du die Kiste sichern?");
+							Inventory chestsave = Bukkit.createInventory(null, 27, "§6Möchtest du die Kiste sichern?");
 
 							ItemStack ja = new ItemStack(Material.EMERALD_BLOCK, 1);
 							ItemMeta jaim = (ItemMeta) ja.getItemMeta();
@@ -380,7 +380,7 @@ public class Scheduler {
 										
 									} else {
 										
-										ActionBar.sendActionBar(players, ChatColor.RED + "Es ist ein Spieler in der N§he, du kannst nicht gekickt werden");
+										ActionBar.sendActionBar(players, ChatColor.RED + "Es ist ein Spieler in der Nähe, du kannst nicht gekickt werden");
 
 									}
 									
@@ -507,7 +507,7 @@ public class Scheduler {
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 18000) {								
-							players.kickPlayer("§4Du hast die Halbzeit von §e15 §4Minuten erreicht\n\n§aDu kannst jetzt oder zu einem sp§teren Zeitpunkt am heutigen Tag vor 21 Uhr weiterspielen\n\n§4BITTE BEACHTE: §eParagraph 7 Absatz 1");
+							players.kickPlayer("§4Du hast die Halbzeit von §e15 §4Minuten erreicht\n\n§aDu kannst jetzt oder zu einem späteren Zeitpunkt am heutigen Tag vor 21 Uhr weiterspielen\n\n§4BITTE BEACHTE: §eParagraph 7 Absatz 1");
 							players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
 							Main.onlinetimeatday.put(players.getName(), 18001);
 						}
@@ -582,7 +582,7 @@ public class Scheduler {
 						}
 									
 						if(Main.onlinetimeatday.get(players.getName()) > 35999) {	
-							players.kickPlayer("§4Du hast die Maximale Onlinezeit von §e30 §4Minuten §berschritten\n\n§aDu kannst Morgen weiterspielen");
+							players.kickPlayer("§4Du hast die Maximale Onlinezeit von §e30 §4Minuten überschritten\n\n§aDu kannst Morgen weiterspielen");
 							players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
 						}
 						

@@ -79,7 +79,7 @@ public class InventoryClickListener implements Listener {
 			
 		
 		
-		if(e.getInventory().getName().equals("§6M§chtest du die Kiste sichern?")) {
+		if(e.getInventory().getName().equals("§6Möchtest du die Kiste sichern?")) {
 			
 			e.setCancelled(true);
 			

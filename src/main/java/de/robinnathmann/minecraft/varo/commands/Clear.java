@@ -48,15 +48,15 @@ public class Clear implements CommandExecutor {
 					target.getInventory().setArmorContents(null);
 					target.setLevel(0);
 					target.setExp(0);
-					target.kickPlayer("§cDein Inventar wurde §4GELEERT\n\n§e" + args[1].replace("_", " ") + "\n\n§3Regelverstoߧ7:\n§c" + args[2].replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
-					Bukkit.broadcastMessage("§cDas Inventar von §e" + target.getName() + " §cwurde aufgrund von Regelverst§§en §4GELEERT");
-					Discord.sendBroadcast("Das Inventar von " + target.getName() + " wurde aufgrund von Regelverst§§en GELEERT");
+					target.kickPlayer("§cDein Inventar wurde §4GELEERT\n\n§e" + args[1].replace("_", " ") + "\n\n§3Regelverstoß§7:\n§c" + args[2].replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
+					Bukkit.broadcastMessage("§cDas Inventar von §e" + target.getName() + " §cwurde aufgrund von Regelverstößen §4GELEERT");
+					Discord.sendBroadcast("Das Inventar von " + target.getName() + " wurde aufgrund von Regelverstößen GELEERT");
 					
 				    for(Player players : Bukkit.getOnlinePlayers()) {
 				    	
 				    	if(players.hasPermission("varo.admin")) {
 				    		
-				    		players.sendMessage("§cDas Inventar von §e" + target.getName() + " §cwurde von §e" + sender.getName() + " §4GELEERT §3Paragraph§7:§c " + args[1].replace("_", " ") + " §3Regelverstoߧ7:§c " + args[2].replace("_", " ") + "");
+				    		players.sendMessage("§cDas Inventar von §e" + target.getName() + " §cwurde von §e" + sender.getName() + " §4GELEERT §3Paragraph§7:§c " + args[1].replace("_", " ") + " §3Regelverstoß§7:§c " + args[2].replace("_", " ") + "");
 				    		
 				    	}
 				    	
@@ -67,7 +67,7 @@ public class Clear implements CommandExecutor {
 			} else {
 				
 				sender.sendMessage("§cBitte nutze: §e/inventoryclear <Spieler> <Paragraph> <Grund>");
-				sender.sendMessage("§cMehrere W§rter mit Unterstrich trennen!");
+				sender.sendMessage("§cMehrere Wörter mit Unterstrich trennen!");
 				
 			}
 			

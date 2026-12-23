@@ -26,7 +26,7 @@ public class PlayerJoinListener implements Listener {
 		
 		Player p = e.getPlayer();
 		
-		Tablist.sendHeaderAndFooter(p, "§3Minecraft Varo §8>> §6by our Gaming-Community\n§3Projektleiter §8>> §6" + plugin.getConfig().getString("Projektleiter"), "§3TeamSpeak§ §8>> §6" + plugin.getConfig().getString("TS3") + "\n§3Discord §8>> §6" + plugin.getConfig().getString("Discord") + "\n§3Regeln §8>> §6" + plugin.getConfig().getString("Regeln"));
+		Tablist.sendHeaderAndFooter(p, "§3Minecraft Varo §8>> §6by our Gaming-Community\n§3Projektleiter §8>> §6" + plugin.getConfig().getString("Projektleiter"), "§3TeamSpeak §8>> §6" + plugin.getConfig().getString("TS3") + "\n§3Discord §8>> §6" + plugin.getConfig().getString("Discord") + "\n§3Regeln §8>> §6" + plugin.getConfig().getString("Regeln"));
 		
 		if(e.getPlayer().getUniqueId().toString().equals(plugin.getConfig().getString("spectatoruuid"))) {
 			
@@ -46,7 +46,7 @@ public class PlayerJoinListener implements Listener {
 			
 		if(plugin.getConfig().getBoolean("beforegame") == true) {
 			
-			e.getPlayer().sendMessage("§aWir bitten dich die Regeln ausf§hrlich durchzulesen§7: §e" + plugin.getConfig().getString("Regeln"));
+			e.getPlayer().sendMessage("§aWir bitten dich die Regeln ausführlich durchzulesen§7: §e" + plugin.getConfig().getString("Regeln"));
 			e.getPlayer().sendMessage("§aDu kannst dir jederzeit mithilfe des Befehls §e/zeit §adeine verbleibende Spielzeit anzeigen lassen");
 			
 			if(!e.getPlayer().hasPlayedBefore()) {

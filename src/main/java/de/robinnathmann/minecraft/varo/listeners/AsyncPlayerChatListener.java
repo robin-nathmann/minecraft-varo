@@ -23,7 +23,7 @@ public class AsyncPlayerChatListener implements Listener {
 			
 			e.setCancelled(true);
 			e.getPlayer().sendMessage("§cDu kannst als Spectator den Chat nicht benutzen");
-			e.getPlayer().sendMessage("§aUm Ank§ndigungen usw. zu machen kannst du §e/bc <Nachricht> §abenutzen");
+			e.getPlayer().sendMessage("§aUm Ankündigungen usw. zu machen kannst du §e/bc <Nachricht> §abenutzen");
 			
 		} else {
 			
