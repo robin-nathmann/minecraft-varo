@@ -1,11 +1,14 @@
 package de.robinnathmann.minecraft.varo.main;
 
+import de.robinnathmann.minecraft.varo.methods.KistenMenu;
+import de.robinnathmann.minecraft.varo.methods.Siegermusik;
+import de.robinnathmann.minecraft.varo.methods.Welten;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 
 import org.bukkit.Bukkit;
+import de.robinnathmann.minecraft.varo.methods.Server;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -18,15 +21,19 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.scoreboard.Team;
-import com.xxmicloxx.NoteBlockAPI.RadioSongPlayer;
-import com.xxmicloxx.NoteBlockAPI.SongPlayer;
-import de.robinnathmann.minecraft.varo.methods.ActionBar;
 import de.robinnathmann.minecraft.varo.methods.Discord;
 import de.robinnathmann.minecraft.varo.methods.HashMapKeysByValues;
 import de.robinnathmann.minecraft.varo.methods.PlayerNearNoKick;
 import de.robinnathmann.minecraft.varo.methods.RandomFirework;
 
 public class Scheduler {
+	
+	/** Nur bei Änderung senden, sonst ginge jeden Tick ein Paket an alle Spieler. */
+	private static void setTabName(Player p, String name) {
+		if(!name.equals(p.getPlayerListName())) {
+			p.setPlayerListName(name);
+		}
+	}
 	
 	public static void registerScheduler(Plugin plugin) {
 		
@@ -36,17 +43,7 @@ public class Scheduler {
 			@Override
 			public void run() {
 				
-				World w = null;
-				
-				for(World worlds : Bukkit.getWorlds()) {
-					
-					if(worlds.getName() != Bukkit.getWorld(plugin.getConfig().getString("wartelobby.World")).getName()) {
-						
-						w = worlds;
-						
-					}
-					
-				}
+				World w = Welten.spielwelt();
 				
 				if(Main.currentbordervalue != null && w.getWorldBorder().getSize() <= Main.currentbordervalue) {
 					
@@ -63,8 +60,8 @@ public class Scheduler {
 					double unterschied = vorher - nacher;
 					Integer unterschiedint = (int) unterschied;
 					
-					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + Main.worldborderqueueplayer.get(max) + " §3um §e" + unterschiedint + " §3Bl§cke innerhalb von §e10 §3Minuten verkleinert");
-					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + Main.worldborderqueueplayer.get(max) + " um " + unterschiedint + " Bl§cke innerhalb von 10 Minuten verkleinert");
+					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + Main.worldborderqueueplayer.get(max) + " §3um §e" + unterschiedint + " §3Blöcke innerhalb von §e10 §3Minuten verkleinert");
+					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + Main.worldborderqueueplayer.get(max) + " um " + unterschiedint + " Blöcke innerhalb von 10 Minuten verkleinert");
 					
 					Main.worldborderqueue.remove(max);
 					Main.currentbordervalue = max;
@@ -72,9 +69,9 @@ public class Scheduler {
 					
 					for(World worlds : Bukkit.getWorlds()) {
 						
-						if(worlds.getName() != Bukkit.getWorld(plugin.getConfig().getString("wartelobby.World")).getName()) {
+						if(!Welten.istLobby(worlds)) {
 							
-							worlds.getWorldBorder().setSize(max, 600);
+							worlds.getWorldBorder().changeSize(max, 600 * 20L);
 							
 						}
 						
@@ -82,16 +79,10 @@ public class Scheduler {
 					
 				}
 				
-				String sdf2 = Main.sdf.format(new Date());
-				int hour = (Integer.parseInt(sdf2));
-				
-				String sdf2min = Main.sdfmin.format(new Date());
-				int min = Integer.parseInt(sdf2min);
-				
-				String sdf2sec = Main.sdfsec.format(new Date());
-				int sec = Integer.parseInt(sdf2sec);
-				
-				if(hour == 00 & min == 00 & sec == 00) {
+				// Neuer Tag in der eingestellten Zeitzone: Spielzeiten zurücksetzen
+				if(!Server.jetzt().toLocalDate().equals(Main.spieltag)) {
+					
+					Main.spieltag = Server.jetzt().toLocalDate();
 					
 					Main.onlinetimeatday.clear();
 					Main.coordstrike.clear();
@@ -102,15 +93,11 @@ public class Scheduler {
 					
 					for(Player players : Bukkit.getOnlinePlayers()) {
                     	
-                    	if(!Main.sp.getPlayerList().contains(players)) {
-    						
-                    		Main.sp.addPlayer(players);
-    						
-    					}
+                    	Siegermusik.hinzufuegen(players);
                     	
                     }
 				
-					if (Main.sp.getSong().getLength() == Main.sp.getTick()) {
+					if (Siegermusik.istVorbei()) {
 
 						for (Player players : Bukkit.getOnlinePlayers()) {
 
@@ -126,7 +113,7 @@ public class Scheduler {
 
 						}
 
-						Main.sp.destroy();
+						Siegermusik.stop();
 						Main.end = false;
 
 					}
@@ -157,7 +144,7 @@ public class Scheduler {
 												
 				for(World worlds : Bukkit.getWorlds()) {
 					
-					if(worlds.getName() != Main.World.getName()) {
+					if(!Welten.istLobby(worlds)) {
 						
 						if(worlds.getWorldBorder().getDamageAmount() != 0) {
 							
@@ -177,9 +164,9 @@ public class Scheduler {
 							
 						}
 						
-						if(worlds.getWorldBorder().getWarningTime() != Integer.MAX_VALUE) {
+						if(worlds.getWorldBorder().getWarningTimeTicks() != Integer.MAX_VALUE) {
 							
-							worlds.getWorldBorder().setWarningTime(Integer.MAX_VALUE);
+							worlds.getWorldBorder().setWarningTimeTicks(Integer.MAX_VALUE);
 							
 						}
 						
@@ -191,13 +178,18 @@ public class Scheduler {
 					
 					for (World worlds : Bukkit.getWorlds()) {
 						
-						if(worlds.getName() == Main.World.getName()) {						
+						if(Welten.istLobby(worlds)) {						
 							
 						} else {
 							
-							worlds.setFullTime(0);
+							// Nether und Co. haben seit 26.1 keine eigene Uhr
+							if(worlds.getEnvironment() == World.Environment.NORMAL) {
+								worlds.setFullTime(0);
+							}
 							
-							worlds.getWorldBorder().setSize(Main.defaultworldborder);
+							if(worlds.getWorldBorder().getSize() != Main.defaultworldborder) {
+								worlds.getWorldBorder().setSize(Main.defaultworldborder);
+							}
 							
 						}
 						
@@ -231,7 +223,7 @@ public class Scheduler {
 							
 							for(World worlds : Bukkit.getWorlds()) {
 								
-								if(worlds.getName() != Bukkit.getWorld(plugin.getConfig().getString("wartelobby.World")).getName()) {
+								if(!Welten.istLobby(worlds)) {
 									
 									worlds.getWorldBorder().setSize(Main.defaultworldborder);
 									
@@ -243,14 +235,7 @@ public class Scheduler {
 							plugin.getConfig().set("end", true);
 							plugin.saveConfig();
 							
-							SongPlayer sptwo = new RadioSongPlayer(Main.s);
-							Main.sp = sptwo;
-							
-							Main.sp.setAutoDestroy(false);
-							
-							Main.sp.setVolume((byte) 1);
-							
-							Main.sp.setPlaying(true);
+							Siegermusik.start(Main.f);
 							
 						}
 						
@@ -295,27 +280,9 @@ public class Scheduler {
 					
 					if(Main.openplayer.containsKey(players)) {
 						
-						if(!players.getOpenInventory().getTitle().equals("§6M§chtest du die Kiste sichern?")) {
+						if(!KistenMenu.istMenu(players.getOpenInventory().getTopInventory())) {
 							
-							Inventory chestsave = Bukkit.createInventory(null, 27, "§6M§chtest du die Kiste sichern?");
-
-							ItemStack ja = new ItemStack(Material.EMERALD_BLOCK, 1);
-							ItemMeta jaim = (ItemMeta) ja.getItemMeta();
-							jaim.setDisplayName("§aJa");
-							List<String> jalore = new ArrayList<String>();
-							jalore.add("§7Falls du eine andere Kiste gesichert hast,");
-							jalore.add("§7wird die Sicherung der anderen Kiste entfernt");
-							jaim.setLore(jalore);
-							ja.setItemMeta(jaim);
-							chestsave.setItem(11, ja);
-							
-							ItemStack nein = new ItemStack(Material.REDSTONE_BLOCK, 1);
-							ItemMeta neinim = (ItemMeta) nein.getItemMeta();
-							neinim.setDisplayName("§cNein");
-							nein.setItemMeta(neinim);
-							chestsave.setItem(15, nein);
-
-							players.openInventory(chestsave);
+							players.openInventory(new KistenMenu().getInventory());
 							
 						}
 						
@@ -329,10 +296,10 @@ public class Scheduler {
 					
 					if(players.getScoreboard().getPlayerTeam(players) != null) {
 						
-					    players.setPlayerListName("§e#" + players.getScoreboard().getPlayerTeam(players).getDisplayName() + "§1 - " + players.getDisplayName());
+					    setTabName(players, "§e#" + players.getScoreboard().getPlayerTeam(players).getDisplayName() + "§1 - " + players.getDisplayName());
 						
 					} else {					
-					    players.setPlayerListName(players.getDisplayName());
+					    setTabName(players, players.getDisplayName());
 					}
 					
 					if(players.getUniqueId().toString().equals(Main.specuuid)) {
@@ -351,7 +318,7 @@ public class Scheduler {
 						
 						for(Player allplayers : Bukkit.getOnlinePlayers()) {
 							
-							allplayers.hidePlayer(players);
+							allplayers.hidePlayer(plugin, players);
 							
 						}
 						
@@ -380,7 +347,7 @@ public class Scheduler {
 										
 									} else {
 										
-										ActionBar.sendActionBar(players, ChatColor.RED + "Es ist ein Spieler in der N§he, du kannst nicht gekickt werden");
+										players.sendActionBar(ChatColor.RED + "Es ist ein Spieler in der Nähe, du kannst nicht gekickt werden");
 
 									}
 									
@@ -404,32 +371,32 @@ public class Scheduler {
 							
 							if(Main.startprotection.get(players) == 100) {					
 								Bukkit.broadcastMessage("§e" + players.getName() + " §3ist in §e5 §3Sekunden angreifbar");
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);	
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);	
 							}
 							
 							if(Main.startprotection.get(players) == 120) {					
 								Bukkit.broadcastMessage("§e" + players.getName() + " §3ist in §e4 §3Sekunden angreifbar");
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);	
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);	
 							}
 							
 							if(Main.startprotection.get(players) == 140) {					
 								Bukkit.broadcastMessage("§e" + players.getName() + " §3ist in §e3 §3Sekunden angreifbar");
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 							
 							if(Main.startprotection.get(players) == 160) {					
 								Bukkit.broadcastMessage("§e" + players.getName() + " §3ist in §e2 §3Sekunden angreifbar");
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 							
 							if(Main.startprotection.get(players) == 180) {					
 								Bukkit.broadcastMessage("§e" + players.getName() + " §3ist in §eeiner §3Sekunde angreifbar");
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 							
 							if(Main.startprotection.get(players) > 199) {					
 								Bukkit.broadcastMessage("§e" + players.getName() + " §3ist nun angreifbar");	
-								players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 								Main.startprotection.remove(players);
 								Main.oxygen.remove(players);
 								Main.statuseffects.remove(players);
@@ -483,32 +450,32 @@ public class Scheduler {
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 17900) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e5 §3Sekunden zur Halbzeit gekickt");
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);		
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);		
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 17920) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e4 §3Sekunden zur Halbzeit gekickt");	
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);		
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);		
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 17940) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e3 §3Sekunden zur Halbzeit gekickt");	
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);		
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);		
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 17960) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e2 §3Sekunden zur Halbzeit gekickt");
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 17980) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §eeiner §3Sekunde zur Halbzeit gekickt");	
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 18000) {								
-							players.kickPlayer("§4Du hast die Halbzeit von §e15 §4Minuten erreicht\n\n§aDu kannst jetzt oder zu einem sp§teren Zeitpunkt am heutigen Tag vor 21 Uhr weiterspielen\n\n§4BITTE BEACHTE: §eParagraph 7 Absatz 1");
-							players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
+							players.kickPlayer("§4Du hast die Halbzeit von §e15 §4Minuten erreicht\n\n§aDu kannst jetzt oder zu einem späteren Zeitpunkt am heutigen Tag vor " + Server.schliesstUm() + " Uhr weiterspielen\n\n§4BITTE BEACHTE: §eParagraph 7 Absatz 1");
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 							Main.onlinetimeatday.put(players.getName(), 18001);
 						}
 						
@@ -558,32 +525,32 @@ public class Scheduler {
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 35900) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e5 §3Sekunden gekickt");
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);		
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);		
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 35920) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e4 §3Sekunden gekickt");	
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);		
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);		
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 35940) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e3 §3Sekunden gekickt");	
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);		
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);		
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 35960) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §e2 §3Sekunden gekickt");
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 						}
 						
 						if(Main.onlinetimeatday.get(players.getName()) == 35980) {		
 							Bukkit.broadcastMessage("§e" + players.getName() + " §3wird in §eeiner §3Sekunde gekickt");	
-							players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 						}
 									
 						if(Main.onlinetimeatday.get(players.getName()) > 35999) {	
-							players.kickPlayer("§4Du hast die Maximale Onlinezeit von §e30 §4Minuten §berschritten\n\n§aDu kannst Morgen weiterspielen");
-							players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
+							players.kickPlayer("§4Du hast die Maximale Onlinezeit von §e30 §4Minuten überschritten\n\n§aDu kannst Morgen weiterspielen");
+							players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 						}
 						
 					}

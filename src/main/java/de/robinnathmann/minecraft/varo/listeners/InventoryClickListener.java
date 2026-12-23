@@ -1,5 +1,7 @@
 package de.robinnathmann.minecraft.varo.listeners;
 
+import de.robinnathmann.minecraft.varo.methods.KistenMenu;
+import de.robinnathmann.minecraft.varo.methods.VerboteneItems;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -13,7 +15,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
-import org.bukkit.inventory.ItemStack;
 
 import de.robinnathmann.minecraft.varo.main.Main;
 
@@ -32,25 +33,13 @@ public class InventoryClickListener implements Listener {
 		
 		if(e.getCurrentItem() != null) {
 			
-			if(e.getCurrentItem().getType() == Material.BED || e.getCurrentItem().getType() == Material.SADDLE || e.getCurrentItem().getType() == Material.ENDER_CHEST || (e.getCurrentItem().getType() == Material.GOLDEN_APPLE & e.getCurrentItem().getDurability() == 1) || e.getCurrentItem().getType() == Material.POTION & !(e.getCurrentItem().getDurability() == 8261 | e.getCurrentItem().getDurability() == 8229 | e.getCurrentItem().getDurability() == 16 | e.getCurrentItem().getDurability() == 0 | e.getCurrentItem().getDurability() == 8197 | e.getCurrentItem().getDurability() == 8232 | e.getCurrentItem().getDurability() == 8264 | e.getCurrentItem().getDurability() == 16424 | e.getCurrentItem().getDurability() == 16456 | e.getCurrentItem().getDurability() == 8200 | e.getCurrentItem().getDurability() == 16392)) {
+			if(VerboteneItems.istVerboten(e.getCurrentItem())) {
 				
 				e.setCancelled(true);
+				p.sendMessage("§cDu darfst das Item §e" + VerboteneItems.name(e.getCurrentItem()) + " §cnicht benutzen");
 				
-				if(e.getCurrentItem().getDurability() == 0) {
-					
-					e.getWhoClicked().sendMessage("§cDu darfst das Item §e" + e.getCurrentItem().getType() + " §cnicht benutzen");
-					
-				} else {
-					
-					e.getWhoClicked().sendMessage("§cDu darfst das Item §e" + e.getCurrentItem().getType() + ":" + e.getCurrentItem().getDurability() + " §cnicht benutzen");
-					
-				}
-				
-				ItemStack is = new ItemStack(e.getCurrentItem().getType());
-				is.setDurability(e.getCurrentItem().getDurability());
-				
-				e.getInventory().remove(is);
-				e.getWhoClicked().getInventory().remove(is);
+				VerboteneItems.entfernen(e.getInventory());
+				VerboteneItems.entfernen(p.getInventory());
 				
 			} else {
 				
@@ -79,7 +68,7 @@ public class InventoryClickListener implements Listener {
 			
 		
 		
-		if(e.getInventory().getName().equals("§6M§chtest du die Kiste sichern?")) {
+		if(KistenMenu.istMenu(e.getInventory())) {
 			
 			e.setCancelled(true);
 			
@@ -107,13 +96,13 @@ public class InventoryClickListener implements Listener {
 							}
 							
 							p.sendMessage("§4Deine alte Teamkiste wurde entsichert");
-							p.playSound(p.getLocation(), Sound.ITEM_BREAK, 1, 1);
+							p.playSound(p.getLocation(), Sound.ENTITY_ITEM_BREAK, 1, 1);
 							
 						}
 						
 						Main.savedchest.put(Main.openplayer.get(p).getWorld().getName().toString() + "," + Main.openplayer.get(p).getBlockX() + "," + Main.openplayer.get(p).getBlockY() + "," + Main.openplayer.get(p).getBlockZ(), p.getScoreboard().getPlayerTeam(p).getName().toString());
 						Main.openplayer.remove(p);
-						p.playSound(p.getLocation(), Sound.NOTE_PLING, 1, 1);
+						p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 						p.closeInventory();		
 						p.sendMessage("§aDu hast deine Teamkiste gesetzt");
 						
@@ -126,7 +115,7 @@ public class InventoryClickListener implements Listener {
 					} else {
 						
 						Main.openplayer.remove(p);
-						p.playSound(p.getLocation(), Sound.ITEM_BREAK, 1, 1);
+						p.playSound(p.getLocation(), Sound.ENTITY_ITEM_BREAK, 1, 1);
 						p.closeInventory();
 						p.sendMessage("§cDu bist in keinen Team");
 						

@@ -23,7 +23,7 @@ public class RandomChest implements CommandExecutor {
 	            ItemStack pb = new ItemStack(Material.BLAZE_ROD, 1);
 	            ItemMeta pbm = pb.getItemMeta();
 	            pbm.setDisplayName("§6Random Chest");
-	            pbm.addEnchant(Enchantment.ARROW_INFINITE, 1, false);
+	            pbm.addEnchant(Enchantment.INFINITY, 1, false);
 	            pb.setItemMeta(pbm);
 	            
 	            p.getInventory().addItem(pb);

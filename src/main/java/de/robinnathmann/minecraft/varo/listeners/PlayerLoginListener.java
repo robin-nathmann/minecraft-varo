@@ -23,7 +23,7 @@ public class PlayerLoginListener implements Listener {
 		
 		if(plugin.getConfig().getBoolean("setup") == true & (!e.getPlayer().hasPermission("varo.admin")) & (!e.getPlayer().getUniqueId().toString().equals(plugin.getConfig().getString("spectatoruuid")))) {
 			
-			e.disallow(null, "§4Der Server ist momentan nur f§r Projektleiter zug§nglich");
+			e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§4Der Server ist momentan nur für Projektleiter zugänglich");
 			
 		} else {
 				
@@ -31,7 +31,7 @@ public class PlayerLoginListener implements Listener {
 					
 					List<String> bannreason = plugin.getConfig().getStringList("gebannt." + e.getPlayer().getUniqueId().toString());
 
-					e.disallow(null, "§cDu wurdest vom Projekt §4AUSGESCHLOSSEN\n\n§e" + bannreason.get(0).replace("_", " ") + "\n\n§3Regelverstoߧ7:\n§c" + bannreason.get(1).replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
+					e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§cDu wurdest vom Projekt §4AUSGESCHLOSSEN\n\n§e" + bannreason.get(0).replace("_", " ") + "\n\n§3Regelverstoß§7:\n§c" + bannreason.get(1).replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
 					
 				} else {
 					
@@ -39,7 +39,7 @@ public class PlayerLoginListener implements Listener {
 						
 						if(Main.specallow == false) {
 							
-							e.disallow(null, "§4Um einen als Spectator Registrierten Account zu nutzen\nmuss dieser von den Projektleitern freigeschalten werden");
+							e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§4Um einen als Spectator Registrierten Account zu nutzen\nmuss dieser von den Projektleitern freigeschalten werden");
 							
 						} else {
 							
@@ -64,24 +64,24 @@ public class PlayerLoginListener implements Listener {
 					} else {
 						
 						if(plugin.getConfig().getBoolean("alreadystarted") == true && !plugin.getConfig().getStringList("member").contains(e.getPlayer().getUniqueId().toString())) {
-							e.disallow(null, "§cDu bist nicht im Projekt!");
+							e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§cDu bist nicht im Projekt!");
 						} else {
 			
 							if((!Server.isServerOpen()) && plugin.getConfig().getBoolean("setup") == false && plugin.getConfig().getBoolean("alreadystarted") == true) {
 								
-								e.disallow(null, "§4Der Server ist nur von 16 Uhr bis 21 Uhr betretbar");
+								e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§4Der Server ist nur von " + Server.zeiten() + " betretbar");
 								
 							} else {
 								
 								if(plugin.getConfig().getStringList("tote").contains(e.getPlayer().getUniqueId().toString())) {
 									
-									e.disallow(null, "§4Du bist gestorben. §cDamit bist du aus §eVaro §causgeschieden");
+									e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§4Du bist gestorben. §cDamit bist du aus §eVaro §causgeschieden");
 
 								} else {
 									
 									if(Main.onlinetimeatday.containsKey(e.getPlayer().getName()) && Main.onlinetimeatday.get(e.getPlayer().getName()) > 35999) {
 										
-										e.disallow(null, "§4Du hast die Maximale Onlinezeit von §e30 §4Minuten §berschritten\n\n§aDu kannst Morgen weiterspielen");
+										e.disallow(PlayerLoginEvent.Result.KICK_OTHER, "§4Du hast die Maximale Onlinezeit von §e30 §4Minuten überschritten\n\n§aDu kannst Morgen weiterspielen");
 										
 									}
 									

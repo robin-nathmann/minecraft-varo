@@ -6,7 +6,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import de.robinnathmann.minecraft.varo.main.Main;
-import de.robinnathmann.minecraft.varo.methods.UUIDFetcher;
+import org.bukkit.Bukkit;
 
 public class MemberException implements CommandExecutor {
 	
@@ -28,11 +28,11 @@ public class MemberException implements CommandExecutor {
 									
 						try {
 							List<String> member = plugin.getConfig().getStringList("member");
-							member.add(UUIDFetcher.getUUIDOf(args[1]).toString());
+							member.add(Bukkit.getPlayerUniqueId(args[1]).toString());
 							plugin.getConfig().set("member", member);
 							plugin.saveConfig();
 							
-							sender.sendMessage("§aDu hast den Spieler §e" + args[1] + " §aals Ausnahme hinzugef§gt");					
+							sender.sendMessage("§aDu hast den Spieler §e" + args[1] + " §aals Ausnahme hinzugefügt");					
 						} catch (Exception e) {
 							sender.sendMessage("§cDiesen Minecraft Account gibt es nicht");
 						}
@@ -43,7 +43,7 @@ public class MemberException implements CommandExecutor {
 							
 							try {
 								
-								String uuid = UUIDFetcher.getUUIDOf(args[1]).toString();
+								String uuid = Bukkit.getPlayerUniqueId(args[1]).toString();
 								
 								List<String> member = plugin.getConfig().getStringList("member");
 								

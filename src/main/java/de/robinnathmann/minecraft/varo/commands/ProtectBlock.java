@@ -23,7 +23,7 @@ public class ProtectBlock implements CommandExecutor {
 	            ItemStack pb = new ItemStack(Material.BLAZE_ROD, 1);
 	            ItemMeta pbm = pb.getItemMeta();
 	            pbm.setDisplayName("§6Block Protection");
-	            pbm.addEnchant(Enchantment.ARROW_FIRE, 1, false);
+	            pbm.addEnchant(Enchantment.FLAME, 1, false);
 	            pb.setItemMeta(pbm);
 	            
 	            p.getInventory().addItem(pb);

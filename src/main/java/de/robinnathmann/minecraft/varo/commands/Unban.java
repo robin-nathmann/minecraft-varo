@@ -7,7 +7,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import de.robinnathmann.minecraft.varo.main.Main;
-import de.robinnathmann.minecraft.varo.methods.UUIDFetcher;
 
 public class Unban implements CommandExecutor {
 	
@@ -26,7 +25,7 @@ public class Unban implements CommandExecutor {
 
 				String uuid;
 				try {
-					uuid = UUIDFetcher.getUUIDOf(args[0]).toString();
+					uuid = Bukkit.getPlayerUniqueId(args[0]).toString();
 					
 					if(plugin.getConfig().getConfigurationSection("gebannt") != null && plugin.getConfig().getConfigurationSection("gebannt").contains(uuid)) {
 						

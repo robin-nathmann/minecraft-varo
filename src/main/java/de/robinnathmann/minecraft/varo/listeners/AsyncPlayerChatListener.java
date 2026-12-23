@@ -23,17 +23,17 @@ public class AsyncPlayerChatListener implements Listener {
 			
 			e.setCancelled(true);
 			e.getPlayer().sendMessage("§cDu kannst als Spectator den Chat nicht benutzen");
-			e.getPlayer().sendMessage("§aUm Ank§ndigungen usw. zu machen kannst du §e/bc <Nachricht> §abenutzen");
+			e.getPlayer().sendMessage("§aUm Ankündigungen usw. zu machen kannst du §e/bc <Nachricht> §abenutzen");
 			
 		} else {
 			
 			if(p.getScoreboard().getPlayerTeam(p) != null) {
 				
-				e.setFormat("§8[§e#" + p.getScoreboard().getPlayerTeam(p).getDisplayName() + "§8] " + p.getDisplayName() + "§7: §f" + e.getMessage());
+				e.setFormat(("§8[§e#" + p.getScoreboard().getPlayerTeam(p).getDisplayName() + "§8] " + p.getDisplayName()).replace("%", "%%") + "§7: §f%2$s");
 				
 			} else {
 				
-				e.setFormat(p.getDisplayName() + "§7: §f" + e.getMessage());
+				e.setFormat(p.getDisplayName().replace("%", "%%") + "§7: §f%2$s");
 			}
 			
 		}

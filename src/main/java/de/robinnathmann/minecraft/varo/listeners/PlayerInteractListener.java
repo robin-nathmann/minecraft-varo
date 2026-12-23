@@ -1,5 +1,7 @@
 package de.robinnathmann.minecraft.varo.listeners;
 
+import org.bukkit.block.Block;
+import org.bukkit.inventory.EquipmentSlot;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -61,9 +63,9 @@ public class PlayerInteractListener implements Listener {
 					
 					if(e.getAction().equals(Action.RIGHT_CLICK_BLOCK) && e.getClickedBlock().getType() == Material.CHEST) {
 						
-						if(!(p.getItemInHand().getType() == Material.BLAZE_ROD && p.getItemInHand().getItemMeta().hasEnchant(Enchantment.ARROW_FIRE))) {
+						if(!(p.getInventory().getItemInMainHand().getType() == Material.BLAZE_ROD && p.getInventory().getItemInMainHand().getItemMeta().hasEnchant(Enchantment.FLAME))) {
 							
-							if(!(p.getItemInHand().getType() == Material.BLAZE_ROD && p.getItemInHand().getItemMeta().hasEnchant(Enchantment.ARROW_INFINITE))) {
+							if(!(p.getInventory().getItemInMainHand().getType() == Material.BLAZE_ROD && p.getInventory().getItemInMainHand().getItemMeta().hasEnchant(Enchantment.INFINITY))) {
 								
 								e.setCancelled(true);
 								p.sendMessage("§cDu kannst erst ab Spielstart in Kisten gucken");
@@ -79,9 +81,19 @@ public class PlayerInteractListener implements Listener {
 
 			}
 
+			// Seit 1.9 kommt das Event pro Hand einmal; ohne diese Abfrage würde z.B. ein Blockschutz sofort wieder entfernt
+			if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getHand() == EquipmentSlot.OFF_HAND) {
+
+				if (e.getClickedBlock().getType() == Material.CHEST && (istWerkzeug(p) || istFremdeKiste(p, e.getClickedBlock()))) {
+					e.setCancelled(true);
+				}
+				return;
+
+			}
+
 			if (e.getAction() == Action.RIGHT_CLICK_BLOCK) {
 
-				if (p.getItemInHand().getType() == Material.BLAZE_ROD && p.getItemInHand().getItemMeta().hasEnchant(Enchantment.ARROW_FIRE)) {
+				if (p.getInventory().getItemInMainHand().getType() == Material.BLAZE_ROD && p.getInventory().getItemInMainHand().getItemMeta().hasEnchant(Enchantment.FLAME)) {
 
 					e.setCancelled(true);
 
@@ -93,7 +105,7 @@ public class PlayerInteractListener implements Listener {
 						plugin.getConfig().set("protectedblocks", pb);
 						plugin.saveConfig();
 
-						p.playSound(p.getLocation(), Sound.ANVIL_BREAK, 1, 1);
+						p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_DESTROY, 1, 1);
 
 						p.sendMessage("§cDu hast den Block an den Koordinaten §e" + e.getClickedBlock().getX() + " "
 								+ e.getClickedBlock().getY() + " " + e.getClickedBlock().getZ() + " §centsichert");
@@ -105,7 +117,7 @@ public class PlayerInteractListener implements Listener {
 						plugin.getConfig().set("protectedblocks", pb);
 						plugin.saveConfig();
 
-						p.playSound(p.getLocation(), Sound.NOTE_PLING, 1, 1);
+						p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 
 						p.sendMessage("§aDu hast den Block an den Koordinaten §e" + e.getClickedBlock().getX() + " "
 								+ e.getClickedBlock().getY() + " " + e.getClickedBlock().getZ() + " §agesichert");
@@ -114,7 +126,7 @@ public class PlayerInteractListener implements Listener {
 
 				} else {
 
-					if (p.getItemInHand().getType() == Material.BLAZE_ROD && p.getItemInHand().getItemMeta().hasEnchant(Enchantment.ARROW_INFINITE)) {
+					if (p.getInventory().getItemInMainHand().getType() == Material.BLAZE_ROD && p.getInventory().getItemInMainHand().getItemMeta().hasEnchant(Enchantment.INFINITY)) {
 
 						e.setCancelled(true);
 
@@ -131,34 +143,22 @@ public class PlayerInteractListener implements Listener {
 							List<ItemStack> items = new ArrayList<>();
 
 							for (String all : plugin.getConfig().getStringList("randomchest")) {
-								int ID = 0;
-								int subID = 0;
-								int amount = 0;
-								int chance = 0;
-
-								if (all.contains(":")) {
-
-									String[] array = all.split(":");
-									ID = Integer.valueOf(array[0]);
-									String a = array[1];
-									a = a.substring(0, 1);
-									subID = Integer.valueOf(a);
-
-								}
-
 								String[] array = all.split(", ");
-								amount = Integer.valueOf(array[1]);
-								chance = Integer.valueOf(array[2]);
+								Material material = Material.matchMaterial(array[0]);
+								if (material == null) {
+									plugin.getLogger().warning("randomchest: unbekanntes Item '" + array[0] + "' (seit 1.13 Namen statt IDs verwenden, z.B. CARROT)");
+									continue;
+								}
+								int amount = Integer.parseInt(array[1]);
+								int chance = Integer.parseInt(array[2]);
 
 								for (int i = 0; i < chance; i++) {
-
-									items.add(new ItemStack(ID, amount, (short) subID));
-
+									items.add(new ItemStack(material, amount));
 								}
 
 							}
 
-							while (l != 0) {
+							while (l != 0 && !items.isEmpty()) {
 
 								l--;
 
@@ -174,8 +174,8 @@ public class PlayerInteractListener implements Listener {
 
 							}
 
-							p.playSound(p.getLocation(), Sound.NOTE_PLING, 1, 1);
-							p.sendMessage("§aDu hast diese Kiste zuf§llig generiert");
+							p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+							p.sendMessage("§aDu hast diese Kiste zufällig generiert");
 
 						}
 
@@ -185,9 +185,9 @@ public class PlayerInteractListener implements Listener {
 							
 							if (p.isSneaking()) {
 
-								if(p.getItemInHand().getType() != Material.AIR) {
+								if(p.getInventory().getItemInMainHand().getType() != Material.AIR) {
 
-									if (p.getItemInHand().getType().isBlock()) {
+									if (p.getInventory().getItemInMainHand().getType().isBlock()) {
 										
 										return;
 
@@ -212,7 +212,7 @@ public class PlayerInteractListener implements Listener {
 
 									if (Main.savedchest.get(loc).equals(p.getScoreboard().getPlayerTeam(p).getName().toString())) {
 
-										p.sendMessage("§aDu hast deine Teamkiste ge§ffnet");
+										p.sendMessage("§aDu hast deine Teamkiste geöffnet");
 
 									} else {
 
@@ -252,6 +252,17 @@ public class PlayerInteractListener implements Listener {
 
 		}
 
+	}
+
+	private static boolean istWerkzeug(Player p) {
+		ItemStack item = p.getInventory().getItemInMainHand();
+		return item.getType() == Material.BLAZE_ROD && (item.containsEnchantment(Enchantment.FLAME) || item.containsEnchantment(Enchantment.INFINITY));
+	}
+
+	@SuppressWarnings("deprecation")
+	private static boolean istFremdeKiste(Player p, Block b) {
+		String team = Main.savedchest.get(b.getWorld().getName() + "," + b.getX() + "," + b.getY() + "," + b.getZ());
+		return team != null && (p.getScoreboard().getPlayerTeam(p) == null || !team.equals(p.getScoreboard().getPlayerTeam(p).getName()));
 	}
 
 }

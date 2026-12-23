@@ -16,6 +16,10 @@ public class HangingBreakByEntityListener implements Listener {
 	@EventHandler
 	public void onHangingBreakByEntity(HangingBreakByEntityEvent e) {
 		
+		if(e.getRemover() == null) {
+			return;
+		}
+		
 		if(e.getRemover().getUniqueId().toString().equals(plugin.getConfig().getString("spectatoruuid"))) {
 			
 			e.setCancelled(true);

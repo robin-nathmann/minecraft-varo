@@ -2,7 +2,6 @@ package de.robinnathmann.minecraft.varo.listeners;
 
 import java.util.List;
 
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -20,7 +19,7 @@ public class BlockPistonRetractListener implements Listener {
 	@EventHandler
 	public void onBlockPistonRetract(BlockPistonRetractEvent e) {
 		
-		if(e.getBlock().getType() == Material.PISTON_MOVING_PIECE) {
+		{
 			
 			
 			List<Block> b = e.getBlocks();

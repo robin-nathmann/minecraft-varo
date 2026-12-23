@@ -40,7 +40,7 @@ public class Start implements CommandExecutor {
 				
 				Bukkit.broadcastMessage("§3Varo startet in §e60 §3Sekunden");
 				for(Player players : Bukkit.getOnlinePlayers()) {
-					players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+					players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 				}
 				
 				Main.task = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new Runnable() {
@@ -52,42 +52,42 @@ public class Start implements CommandExecutor {
 						if(Main.time == 10) {
 							Bukkit.broadcastMessage("§3Varo startet in §e50 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 20) {
 							Bukkit.broadcastMessage("§3Varo startet in §e40 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 30) {
 							Bukkit.broadcastMessage("§3Varo startet in §e30 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 40) {
 							Bukkit.broadcastMessage("§3Varo startet in §e20 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 45) {
 							Bukkit.broadcastMessage("§3Varo startet in §e15 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 50) {
 							Bukkit.broadcastMessage("§3Varo startet in §e10 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -95,7 +95,7 @@ public class Start implements CommandExecutor {
 							Bukkit.broadcastMessage("§3Varo startet in §e5 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
 								players.sendTitle("§45", null);
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -103,7 +103,7 @@ public class Start implements CommandExecutor {
 							Bukkit.broadcastMessage("§3Varo startet in §e4 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
 								players.sendTitle("§c4", null);
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -111,7 +111,7 @@ public class Start implements CommandExecutor {
 							Bukkit.broadcastMessage("§3Varo startet in §e3 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
 								players.sendTitle("§63", null);
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -119,7 +119,7 @@ public class Start implements CommandExecutor {
 							Bukkit.broadcastMessage("§3Varo startet in §e2 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
 								players.sendTitle("§e2", null);
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -127,7 +127,7 @@ public class Start implements CommandExecutor {
 							Bukkit.broadcastMessage("§3Varo startet in §eeiner §3Sekunde");
 							for(Player players : Bukkit.getOnlinePlayers()) {
 								players.sendTitle("§a1", null);
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -140,7 +140,7 @@ public class Start implements CommandExecutor {
 							plugin.saveConfig();
 							for(Player players : Bukkit.getOnlinePlayers()) {
 								players.sendTitle("", null);
-								players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 								players.getInventory().clear();
 								players.getInventory().setArmorContents(null);
 								players.updateInventory();
@@ -184,35 +184,35 @@ public class Start implements CommandExecutor {
 						if(Main.time == 655) {
 							Bukkit.broadcastMessage("§3Die Schutzzeit endet in §e5 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 656) {
 							Bukkit.broadcastMessage("§3Die Schutzzeit endet in §e4 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 657) {
 							Bukkit.broadcastMessage("§3Die Schutzzeit endet in §e3 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 658) {
 							Bukkit.broadcastMessage("§3Die Schutzzeit endet in §e2 §3Sekunden");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
 						if(Main.time == 659) {
 							Bukkit.broadcastMessage("§3Die Schutzzeit endet in §eeiner §3Sekunde");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_BASS_GUITAR, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 							}
 						}
 						
@@ -220,7 +220,7 @@ public class Start implements CommandExecutor {
 							Bukkit.broadcastMessage("§3Die Schutzzeit ist vorbei!");
 							Discord.sendBroadcast("Die Schutzzeit ist vorbei!");
 							for(Player players : Bukkit.getOnlinePlayers()) {
-								players.playSound(players.getLocation(), Sound.NOTE_PLING, 1, 1);
+								players.playSound(players.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
 							}
 							plugin.getConfig().set("schutzzeit", false);
 							plugin.saveConfig();

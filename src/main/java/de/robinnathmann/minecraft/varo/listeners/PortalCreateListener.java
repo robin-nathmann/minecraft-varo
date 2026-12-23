@@ -16,7 +16,8 @@ public class PortalCreateListener implements Listener {
 	@EventHandler
 	public void onPortalCreate(PortalCreateEvent e) {
 		
-		if(plugin.getConfig().getBoolean("beforegame") == false) {
+		// Die Endplattform löst seit 1.14 auch dieses Event aus und muss entstehen, sonst fällt man ins Leere
+		if(plugin.getConfig().getBoolean("beforegame") == false && e.getReason() != PortalCreateEvent.CreateReason.END_PLATFORM) {
 			
 			e.setCancelled(true);
 			

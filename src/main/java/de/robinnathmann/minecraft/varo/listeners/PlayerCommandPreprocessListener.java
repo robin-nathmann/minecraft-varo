@@ -26,7 +26,7 @@ public class PlayerCommandPreprocessListener implements Listener {
 				int[] realonlinetimeall = getTime(realonlinetimesecs);
 				String realonlinetimestring = "ERROR";
 				
-				//Wenn Stunden gez§hlt werden
+				//Wenn Stunden gezählt werden
 				if(realonlinetimeall[2] != 0) {
 					
 					//Wenn Minute 1 entspricht
@@ -62,9 +62,9 @@ public class PlayerCommandPreprocessListener implements Listener {
 					}
 					
 				} else {
-				//Wenn Stunden nicht gez§hlt werden
+				//Wenn Stunden nicht gezählt werden
 					
-					//Wenn Minuten gez§hlt werden
+					//Wenn Minuten gezählt werden
 					if(realonlinetimeall[1] != 0) {
 						
 						//Wenn Minute 1 entspricht
@@ -100,7 +100,7 @@ public class PlayerCommandPreprocessListener implements Listener {
 						}
 						
 					} else {
-					//Wenn Minuten nicht gez§hlt werden
+					//Wenn Minuten nicht gezählt werden
 						
 						//Wenn Sekunden 1 entspricht
 						if(realonlinetimeall[0] == 1) {

@@ -10,7 +10,7 @@ public class BlockPhysicsListener implements Listener {
 	@EventHandler
 	public void onBlockPhysics(BlockPhysicsEvent e) { 
 		  
-		if (e.getBlock().getType().equals(Material.PORTAL)) {			
+		if (e.getBlock().getType().equals(Material.NETHER_PORTAL)) {			
 			e.setCancelled(true);
 		}
 		  

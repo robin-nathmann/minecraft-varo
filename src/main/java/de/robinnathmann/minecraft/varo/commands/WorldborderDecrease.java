@@ -34,11 +34,11 @@ public class WorldborderDecrease implements CommandExecutor {
 							sender.sendMessage("§aDu hast die Worldborder Verkleinerung auf §e" + i + " §agestellt");	
 							
 						} else {
-							sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Bl§cke>");
+							sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Blöcke>");
 						}
 						
 					} catch (NumberFormatException nfe) {
-						sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Bl§cke>");
+						sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Blöcke>");
 					}
 
 					
@@ -48,7 +48,7 @@ public class WorldborderDecrease implements CommandExecutor {
 				
 			} else {
 				
-				sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Bl§cke>");
+				sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Blöcke>");
 				
 			}
 			

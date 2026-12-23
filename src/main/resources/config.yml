@@ -3,7 +3,8 @@ alreadystarted: false
 beforegame: true
 schutzzeit: false
 end: false
-spectatoruuid: 2ee522ba-721b-469a-911f-0bdfef871a3b
+# Achtung: Dieser Account bekommt automatisch OP
+spectatoruuid: Ersetze diesen Text durch die UUID des Spectator Accounts
 TS3: teamspeak.com
 Regeln: bit.ly/test
 Discord: discord.gg/test
@@ -12,112 +13,115 @@ maxplayer: 32
 worldborderdecrease: 40
 defaultworldborder: 1024
 discordnotificationchannel: benachrichtigungen
-wartelobby:
-  World: world
-  X: -270.5
-  Y: 90.0
-  Z: -297.5
-  Yaw: 0.0
-  Pitch: 0.0
+# Volle Stunden. Die Zeitzone gilt unabhängig von der Uhr des Servers, inklusive Sommer-/Winterzeit.
+oeffnungszeit:
+  von: 16
+  bis: 21
+  zeitzone: Europe/Berlin
+# Zusätzlich zu Betten, Satteln, Endertruhen, OP-Äpfeln und den meisten Tränken. SHULKER_BOX gilt für alle Farben.
+verboteneitems:
+- ELYTRA
+- TOTEM_OF_UNDYING
+- MACE
+- SHULKER_BOX
+- END_CRYSTAL
+# Wird mit /wartelobby gesetzt (eigene Welt). Ohne Eintrag gilt der Weltspawn.
+# Item, Anzahl, Gewichtung
 randomchest:
-- 263:1, 10, 1
-- 263:1, 9, 2
-- 263:1, 8, 3
-- 263:1, 7, 4
-- 263:1, 6, 5
-- 263:1, 5, 6
-- 263:1, 4, 7
-- 263:1, 3, 8
-- 263:1, 2, 9
-- 263:1, 1, 10
-- 295:0, 10, 1
-- 295:0, 9, 2
-- 295:0, 8, 3
-- 295:0, 7, 4
-- 295:0, 6, 5
-- 295:0, 5, 6
-- 295:0, 4, 7
-- 295:0, 3, 8
-- 295:0, 2, 9
-- 295:0, 1, 10
-- 296:0, 10, 1
-- 296:0, 9, 2
-- 296:0, 8, 3
-- 296:0, 7, 4
-- 296:0, 6, 5
-- 296:0, 5, 6
-- 296:0, 4, 7
-- 296:0, 3, 8
-- 296:0, 2, 9
-- 296:0, 1, 10
-- 318:0, 10, 1
-- 318:0, 9, 2
-- 318:0, 8, 3
-- 318:0, 7, 4
-- 318:0, 6, 5
-- 318:0, 5, 6
-- 318:0, 4, 7
-- 318:0, 3, 8
-- 318:0, 2, 9
-- 318:0, 1, 10
-- 375:0, 10, 1
-- 375:0, 9, 2
-- 375:0, 8, 3
-- 375:0, 7, 4
-- 375:0, 6, 5
-- 375:0, 5, 6
-- 375:0, 4, 7
-- 375:0, 3, 8
-- 375:0, 2, 9
-- 375:0, 1, 10
-- 391:0, 10, 1
-- 391:0, 9, 2
-- 391:0, 8, 3
-- 391:0, 7, 4
-- 391:0, 6, 5
-- 391:0, 5, 6
-- 391:0, 4, 7
-- 391:0, 3, 8
-- 391:0, 2, 9
-- 391:0, 1, 10
-- 367:0, 10, 1
-- 367:0, 9, 2
-- 367:0, 8, 3
-- 367:0, 7, 4
-- 367:0, 6, 5
-- 367:0, 5, 6
-- 367:0, 4, 7
-- 367:0, 3, 8
-- 367:0, 2, 9
-- 367:0, 1, 10
-- 394:0, 10, 1
-- 394:0, 9, 2
-- 394:0, 8, 3
-- 394:0, 7, 4
-- 394:0, 6, 5
-- 394:0, 5, 6
-- 394:0, 4, 7
-- 394:0, 3, 8
-- 394:0, 2, 9
-- 394:0, 1, 10
-- 392:0, 10, 1
-- 392:0, 9, 2
-- 392:0, 8, 3
-- 392:0, 7, 4
-- 392:0, 6, 5
-- 392:0, 5, 6
-- 392:0, 4, 7
-- 392:0, 3, 8
-- 392:0, 2, 9
-- 392:0, 1, 10
-- 268:0, 1, 50
-- 299:0, 1, 25
-- 298:0, 1, 25
-- 301:0, 1, 25
-- 300:0, 1, 25
+- CHARCOAL, 10, 1
+- CHARCOAL, 9, 2
+- CHARCOAL, 8, 3
+- CHARCOAL, 7, 4
+- CHARCOAL, 6, 5
+- CHARCOAL, 5, 6
+- CHARCOAL, 4, 7
+- CHARCOAL, 3, 8
+- CHARCOAL, 2, 9
+- CHARCOAL, 1, 10
+- WHEAT_SEEDS, 10, 1
+- WHEAT_SEEDS, 9, 2
+- WHEAT_SEEDS, 8, 3
+- WHEAT_SEEDS, 7, 4
+- WHEAT_SEEDS, 6, 5
+- WHEAT_SEEDS, 5, 6
+- WHEAT_SEEDS, 4, 7
+- WHEAT_SEEDS, 3, 8
+- WHEAT_SEEDS, 2, 9
+- WHEAT_SEEDS, 1, 10
+- WHEAT, 10, 1
+- WHEAT, 9, 2
+- WHEAT, 8, 3
+- WHEAT, 7, 4
+- WHEAT, 6, 5
+- WHEAT, 5, 6
+- WHEAT, 4, 7
+- WHEAT, 3, 8
+- WHEAT, 2, 9
+- WHEAT, 1, 10
+- FLINT, 10, 1
+- FLINT, 9, 2
+- FLINT, 8, 3
+- FLINT, 7, 4
+- FLINT, 6, 5
+- FLINT, 5, 6
+- FLINT, 4, 7
+- FLINT, 3, 8
+- FLINT, 2, 9
+- FLINT, 1, 10
+- SPIDER_EYE, 10, 1
+- SPIDER_EYE, 9, 2
+- SPIDER_EYE, 8, 3
+- SPIDER_EYE, 7, 4
+- SPIDER_EYE, 6, 5
+- SPIDER_EYE, 5, 6
+- SPIDER_EYE, 4, 7
+- SPIDER_EYE, 3, 8
+- SPIDER_EYE, 2, 9
+- SPIDER_EYE, 1, 10
+- CARROT, 10, 1
+- CARROT, 9, 2
+- CARROT, 8, 3
+- CARROT, 7, 4
+- CARROT, 6, 5
+- CARROT, 5, 6
+- CARROT, 4, 7
+- CARROT, 3, 8
+- CARROT, 2, 9
+- CARROT, 1, 10
+- ROTTEN_FLESH, 10, 1
+- ROTTEN_FLESH, 9, 2
+- ROTTEN_FLESH, 8, 3
+- ROTTEN_FLESH, 7, 4
+- ROTTEN_FLESH, 6, 5
+- ROTTEN_FLESH, 5, 6
+- ROTTEN_FLESH, 4, 7
+- ROTTEN_FLESH, 3, 8
+- ROTTEN_FLESH, 2, 9
+- ROTTEN_FLESH, 1, 10
+- POISONOUS_POTATO, 10, 1
+- POISONOUS_POTATO, 9, 2
+- POISONOUS_POTATO, 8, 3
+- POISONOUS_POTATO, 7, 4
+- POISONOUS_POTATO, 6, 5
+- POISONOUS_POTATO, 5, 6
+- POISONOUS_POTATO, 4, 7
+- POISONOUS_POTATO, 3, 8
+- POISONOUS_POTATO, 2, 9
+- POISONOUS_POTATO, 1, 10
+- POTATO, 10, 1
+- POTATO, 9, 2
+- POTATO, 8, 3
+- POTATO, 7, 4
+- POTATO, 6, 5
+- POTATO, 5, 6
+- POTATO, 4, 7
+- POTATO, 3, 8
+- POTATO, 2, 9
+- POTATO, 1, 10
+- WOODEN_SWORD, 1, 50
+- LEATHER_CHESTPLATE, 1, 25
+- LEATHER_HELMET, 1, 25
+- LEATHER_BOOTS, 1, 25
+- LEATHER_LEGGINGS, 1, 25
 lockchest: {}
-respawn:
-  World: Varo
-  X: 0.5613303126498067
-  Y: 67.0
-  Z: -1.3717436126533356
+# respawn wird mit /setrespawn gesetzt. Ohne Eintrag gilt der Weltspawn.

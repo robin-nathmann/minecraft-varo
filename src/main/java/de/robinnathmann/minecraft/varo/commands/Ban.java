@@ -47,13 +47,13 @@ public class Ban implements CommandExecutor {
 							
 						}
 					    
-					    target.kickPlayer("§cDu wurdest vom Projekt §4AUSGESCHLOSSEN\n\n§e" + args[1].replace("_", " ") + "\n\n§3Regelverstoߧ7:\n§c" + args[2].replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
+					    target.kickPlayer("§cDu wurdest vom Projekt §4AUSGESCHLOSSEN\n\n§e" + args[1].replace("_", " ") + "\n\n§3Regelverstoß§7:\n§c" + args[2].replace("_", " ") + "\n\n§3Regeln§7:\n§c" + plugin.getConfig().getString("Regeln"));
 					    
 					    for(Player players : Bukkit.getOnlinePlayers()) {
 					    	
 					    	if(players.hasPermission("varo.admin")) {
 					    		
-					    		players.sendMessage("§e" + target.getName() + " §cwurde von §e" + sender.getName() + " §cvom Projekt §4AUSGESCHLOSSEN §3Paragraph§7:§c " + args[1].replace("_", " ") + " §3Regelverstoߧ7:§c " + args[2].replace("_", " ") + "");
+					    		players.sendMessage("§e" + target.getName() + " §cwurde von §e" + sender.getName() + " §cvom Projekt §4AUSGESCHLOSSEN §3Paragraph§7:§c " + args[1].replace("_", " ") + " §3Regelverstoß§7:§c " + args[2].replace("_", " ") + "");
 					    		
 					    	}
 					    	
@@ -63,7 +63,7 @@ public class Ban implements CommandExecutor {
 
 			} else {
 				sender.sendMessage("§cBitte nutze: §e/ban <Spieler> <Paragraph> <Grund>");
-				sender.sendMessage("§cMehrere W§rter mit Unterstrich trennen!");
+				sender.sendMessage("§cMehrere Wörter mit Unterstrich trennen!");
 			}
 			
 		}

@@ -22,7 +22,9 @@ public class KoordinatenStrike implements CommandExecutor {
 				
 				Player target = Bukkit.getPlayer(args[0]);
 				
-				if(target == null) {
+				if(target == null && !Main.logoutloc.containsKey(args[0])) {
+					sender.sendMessage("§cVon §e" + args[0] + " §csind keine Koordinaten bekannt, sie werden beim nächsten Verlassen veröffentlicht");
+				} else if(target == null) {
 					
 					Bukkit.broadcastMessage("§3Koordinaten von §e" + args[0]);
 					Bukkit.broadcastMessage("§3X§7: §e" + Main.logoutloc.get(args[0]).getBlockX());

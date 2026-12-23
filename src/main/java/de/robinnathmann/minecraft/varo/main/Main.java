@@ -1,22 +1,21 @@
 package de.robinnathmann.minecraft.varo.main;
 
 import java.io.File;
-import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import org.bukkit.Bukkit;
+import de.robinnathmann.minecraft.varo.methods.Server;
+import de.robinnathmann.minecraft.varo.methods.VerboteneItems;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 
-import com.xxmicloxx.NoteBlockAPI.NBSDecoder;
-import com.xxmicloxx.NoteBlockAPI.Song;
-import com.xxmicloxx.NoteBlockAPI.SongPlayer;
 
 import de.robinnathmann.minecraft.varo.commands.AddTeam;
 import de.robinnathmann.minecraft.varo.commands.AllowSpectatorJoin;
@@ -80,32 +79,30 @@ import de.robinnathmann.minecraft.varo.listeners.PortalCreateListener;
 import de.robinnathmann.minecraft.varo.listeners.ServerListPingListener;
 import de.robinnathmann.minecraft.varo.listeners.VehicleDamageListener;
 import de.robinnathmann.minecraft.varo.methods.RandomFirework;
-import de.robinnathmann.minecraft.varo.packetlisteners.Tabcomplete;
+import de.robinnathmann.minecraft.varo.listeners.TabCompleteListener;
 
 public class Main extends JavaPlugin implements Listener {
 	
 	public void onEnable() {
 		
+		pl = this;
+		registerConfig();
+		Server.laden();
+		VerboteneItems.laden();
+		spieltag = Server.jetzt().toLocalDate();
 		registerEvents();
 		registerCommands();
-		registerConfig();
 		Scheduler.registerScheduler(this);
-		Tabcomplete.registerTabcomplete(this);		
 		setConfigHashMap();
 		
 		RandomFirework.getManager().addColors();
 		RandomFirework.getManager().addTypes();
 		
-		if(getConfig().getString("wartelobby.World") != null) {
-			
-			World = Bukkit.getWorld(getConfig().getString("wartelobby.World"));
-			
-		}
-		
-		pl = this;
 		specuuid = pl.getConfig().getString("spectatoruuid");
 		f = new File(pl.getDataFolder() + File.separator + "Win.nbs");
-		s = NBSDecoder.parse(f);
+		if(!f.exists()) {
+			saveResource("Win.nbs", false);
+		}
 		defaultworldborder = getConfig().getInt("defaultworldborder");
 		
 	}
@@ -151,6 +148,7 @@ public class Main extends JavaPlugin implements Listener {
 		Bukkit.getPluginManager().registerEvents(new BlockPistonExtendListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new BlockPistonRetractListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new BlockDispenseListener(this), this);
+		Bukkit.getPluginManager().registerEvents(new TabCompleteListener(), this);
 		
 	}
 	
@@ -183,6 +181,8 @@ public class Main extends JavaPlugin implements Listener {
 	
 	public void registerConfig() {
 		
+		saveDefaultConfig();
+		
 		getConfig().addDefault("setup", true);
 		getConfig().addDefault("alreadystarted", false);
 		getConfig().addDefault("beforegame", true);
@@ -197,6 +197,10 @@ public class Main extends JavaPlugin implements Listener {
 		getConfig().addDefault("worldborderdecrease", 20);
 		getConfig().addDefault("defaultworldborder", 1451);
 		getConfig().addDefault("discordnotificationchannel", "benachrichtigungen");
+		getConfig().addDefault("oeffnungszeit.von", 16);
+		getConfig().addDefault("oeffnungszeit.bis", 21);
+		getConfig().addDefault("oeffnungszeit.zeitzone", "Europe/Berlin");
+		getConfig().addDefault("verboteneitems", Arrays.asList("ELYTRA", "TOTEM_OF_UNDYING", "MACE", "SHULKER_BOX", "END_CRYSTAL"));
 
 		getConfig().options().copyDefaults(true);
 		saveConfig();
@@ -232,13 +236,9 @@ public class Main extends JavaPlugin implements Listener {
 	public static ArrayList<String> coordstrike = new ArrayList<String>(); 
 	public static HashMap<String, Location> logoutloc = new HashMap<String, Location>();
 	
-	public static SongPlayer sp;
 	public static File f;
-	public static Song s;
 	
-	public static SimpleDateFormat sdf = new SimpleDateFormat("HH");
-	public static SimpleDateFormat sdfmin = new SimpleDateFormat("mm");
-	public static SimpleDateFormat sdfsec = new SimpleDateFormat("ss");
+	public static LocalDate spieltag;
 
 	public static HashMap<String, Integer> onlinetimeatday = new HashMap<String, Integer>();
 	public static HashMap<Player, Integer> startprotection = new HashMap<Player, Integer>();
@@ -246,7 +246,6 @@ public class Main extends JavaPlugin implements Listener {
 	public static HashMap<Player, Collection<PotionEffect>> statuseffects = new HashMap<Player, Collection<PotionEffect>>();
 	public static HashMap<Player, Integer> fireticks = new HashMap<Player, Integer>();
 	
-	public static World World;
 	public static Integer defaultworldborder;
 	
 	public static ArrayList<Integer> worldborderqueue = new ArrayList<Integer>();

@@ -54,8 +54,12 @@ public class Restore implements CommandExecutor {
 		                      armor = (ItemStack[]) listb.toArray(new ItemStack[0]);
 		                  }
 		                target.getInventory().clear();
-		                target.getInventory().setContents(inventory);
-		                target.getInventory().setArmorContents(armor);
+		                if(inventory != null) {
+		                	target.getInventory().setContents(inventory);
+		                }
+		                if(armor != null) {
+		                	target.getInventory().setArmorContents(armor);
+		                }
 		                target.setLevel(plugin.getConfig().getInt("inventorybackup." + args[1] + ".xplvl"));
 		                target.setExp((float) plugin.getConfig().getDouble("inventorybackup." + args[1] + ".exp"));
 		                
@@ -73,7 +77,7 @@ public class Restore implements CommandExecutor {
 						
 					} else {
 						
-						sender.sendMessage("§cUng§ltige Inventory-ID");
+						sender.sendMessage("§cUngültige Inventory-ID");
 						
 					}
 					

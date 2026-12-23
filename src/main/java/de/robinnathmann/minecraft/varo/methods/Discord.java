@@ -1,28 +1,37 @@
 package de.robinnathmann.minecraft.varo.methods;
 
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+
+import de.robinnathmann.minecraft.varo.main.Main;
 import github.scarsz.discordsrv.DiscordSRV;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.TextChannel;
-//import de.yoshicraft.justforfun.main.DiscordMC;
-//import de.yoshicraft.justforfun.main.MessageAPI;
 
 public class Discord {
 
 	public static void sendBroadcast(String msg) {
-		
-		// 2025
-		TextChannel broadcastChannel = DiscordSRV.getPlugin().getMainTextChannel();
-		
-		if (broadcastChannel != null) {
-			broadcastChannel.sendMessage(msg).submit();
-			System.out.print("Discord: " + msg);
+		msg = ChatColor.stripColor(msg);
+		if (!Bukkit.getPluginManager().isPluginEnabled("DiscordSRV")) {
+			Main.pl.getLogger().info("Discord (nicht installiert): " + msg);
+		} else if (Srv.send(msg)) {
+			Main.pl.getLogger().info("Discord: " + msg);
 		} else {
-			System.out.print("Discord: ERROR SENDING BROADCAST (CHANNEL == NULL)");
+			Main.pl.getLogger().warning("Discord: Nachricht nicht gesendet, kein Hauptkanal in DiscordSRV eingerichtet: " + msg);
 		}
-		
-		
-		// 2020
-		//MessageAPI.sendToDiscord(DiscordMC.getClient().getGuilds().get(0).getChannelsByName(plugin.getConfig().getString("discordnotificationchannel")), msg);
-		
 	}
-	
+
+	/** Eigene Klasse, damit sie ohne DiscordSRV gar nicht erst geladen wird. */
+	private static class Srv {
+
+		static boolean send(String msg) {
+			TextChannel channel = DiscordSRV.getPlugin().getMainTextChannel();
+			if (channel == null) {
+				return false;
+			}
+			channel.sendMessage(msg).queue();
+			return true;
+		}
+
+	}
+
 }

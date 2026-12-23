@@ -16,6 +16,10 @@ public class VehicleDamageListener implements Listener {
 	@EventHandler
 	public void onVehicleDamage(VehicleDamageEvent e) {
 		
+		if(e.getAttacker() == null) {
+			return;
+		}
+		
 		if(e.getAttacker().getUniqueId().toString().equals(plugin.getConfig().getString("spectatoruuid"))) {
 			
 			e.setCancelled(true);

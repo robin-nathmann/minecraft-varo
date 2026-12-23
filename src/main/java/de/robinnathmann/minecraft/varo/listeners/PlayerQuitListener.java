@@ -32,7 +32,7 @@ public class PlayerQuitListener implements Listener {
 			
 		} else {
 			
-			if(Main.onlinetimeatday.containsKey(e.getPlayer().getName()) && Main.onlinetimeatday.get(e.getPlayer().getName()) > 107999) {
+			if(Main.onlinetimeatday.containsKey(e.getPlayer().getName()) && Main.onlinetimeatday.get(e.getPlayer().getName()) > 35999) {
 				
 				e.setQuitMessage(null);
 				Bukkit.broadcastMessage("§e" + e.getPlayer().getName() + " §7wurde vom Server gekickt");
@@ -40,7 +40,7 @@ public class PlayerQuitListener implements Listener {
 				
 			} else {
 				
-				if(Main.onlinetimeatday.containsKey(e.getPlayer().getName()) && Main.onlinetimeatday.get(e.getPlayer().getName()) == 54000) {
+				if(Main.onlinetimeatday.containsKey(e.getPlayer().getName()) && Main.onlinetimeatday.get(e.getPlayer().getName()) == 18000) {
 					
 					e.setQuitMessage(null);
 					Bukkit.broadcastMessage("§e" + e.getPlayer().getName() + " §7wurde zur Halbzeit vom Server gekickt");
@@ -79,7 +79,7 @@ public class PlayerQuitListener implements Listener {
 
 		}
 		
-		Main.logoutloc.put(e.getPlayer().getUniqueId().toString(), e.getPlayer().getLocation());
+		Main.logoutloc.put(e.getPlayer().getName(), e.getPlayer().getLocation());
 		
 		if(Main.coordstrike.contains(e.getPlayer().getName())) {
 			

@@ -13,22 +13,9 @@ public class PlayerMoveListener implements Listener {
 		
 		if(Main.startprotection.containsKey(e.getPlayer())) {
 			
-			if(e.getFrom().getX() != e.getTo().getX()) {
-				
-				e.getPlayer().teleport(e.getFrom());
-				
+			if(e.getFrom().getX() != e.getTo().getX() || e.getFrom().getY() != e.getTo().getY() || e.getFrom().getZ() != e.getTo().getZ()) {
+				e.setTo(e.getFrom());
 			}
-			
-			if(e.getFrom().getY() != e.getTo().getY()) {
-				
-				e.getPlayer().teleport(e.getFrom());
-				
-			}
-			
-			if(e.getFrom().getZ() != e.getTo().getZ()) {
-				
-				e.getPlayer().teleport(e.getFrom());
-		    } 
 			
 		}
 		

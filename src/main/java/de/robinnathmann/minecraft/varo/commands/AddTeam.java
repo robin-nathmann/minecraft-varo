@@ -21,7 +21,7 @@ public class AddTeam implements CommandExecutor {
 						Bukkit.getScoreboardManager().getMainScoreboard().registerNewTeam(args[0]);
 						Bukkit.getScoreboardManager().getMainScoreboard().getTeam(args[0]).addEntry(args[1]);
 						
-						sender.sendMessage("§aDu hast das Team §e" + args[0] + " §amit den Erstenspieler §e" + args[1] + " §ahinzugef§gt");
+						sender.sendMessage("§aDu hast das Team §e" + args[0] + " §amit den Erstenspieler §e" + args[1] + " §ahinzugefügt");
 						
 					} else {
 						

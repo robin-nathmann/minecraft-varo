@@ -1,5 +1,6 @@
 package de.robinnathmann.minecraft.varo.listeners;
 
+import de.robinnathmann.minecraft.varo.methods.Welten;
 import java.util.Collections;
 import java.util.List;
 
@@ -49,8 +50,8 @@ public class PlayerDeathListener implements Listener {
 			} else {
 				
 				e.setDeathMessage(null);
-				Bukkit.broadcastMessage("§e" + e.getEntity().getName() + " §7wurde von §e" + e.getEntity().getKiller().getName() + " §7get§tet");
-				Discord.sendBroadcast(e.getEntity().getName() + " wurde von " + e.getEntity().getKiller().getName() + " get§tet");
+				Bukkit.broadcastMessage("§e" + e.getEntity().getName() + " §7wurde von §e" + e.getEntity().getKiller().getName() + " §7getötet");
+				Discord.sendBroadcast(e.getEntity().getName() + " wurde von " + e.getEntity().getKiller().getName() + " getötet");
 				
 			}
 			
@@ -74,21 +75,21 @@ public class PlayerDeathListener implements Listener {
 				
 				if(Main.currentbordervalue == null) {
 					
-					Main.currentbordervalue = (int) (Bukkit.getWorlds().get(0).getWorldBorder().getSize() - plugin.getConfig().getInt("worldborderdecrease"));
+					Main.currentbordervalue = (int) (Welten.spielwelt().getWorldBorder().getSize() - plugin.getConfig().getInt("worldborderdecrease"));
 					
-					double vorher = (Bukkit.getWorlds().get(0).getWorldBorder().getSize() - 1)/2;
+					double vorher = (Welten.spielwelt().getWorldBorder().getSize() - 1)/2;
 					double nacher = (Main.currentbordervalue - 1)/2;
 					double unterschied = vorher - nacher;
 					Integer unterschiedint = (int) unterschied;
 					
-					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + e.getEntity().getName() + " §3um §e" + unterschiedint + " §3Bl§cke innerhalb von §e10 §3Minuten verkleinert");
-					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + e.getEntity().getName() + " um " + unterschiedint + " Bl§cke innerhalb von 10 Minuten verkleinert");
+					Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + e.getEntity().getName() + " §3um §e" + unterschiedint + " §3Blöcke innerhalb von §e10 §3Minuten verkleinert");
+					Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + e.getEntity().getName() + " um " + unterschiedint + " Blöcke innerhalb von 10 Minuten verkleinert");
 					
 					for(World worlds : Bukkit.getWorlds()) {
 						
-						if(worlds.getName() != Bukkit.getWorld(plugin.getConfig().getString("wartelobby.World")).getName()) {
+						if(!Welten.istLobby(worlds)) {
 							
-							worlds.getWorldBorder().setSize(Main.currentbordervalue, 600);
+							worlds.getWorldBorder().changeSize(Main.currentbordervalue, 600 * 20L);
 							
 						}
 						

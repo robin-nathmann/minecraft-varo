@@ -9,7 +9,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import de.robinnathmann.minecraft.varo.main.Main;
-import de.robinnathmann.minecraft.varo.methods.UUIDFetcher;
 
 public class Respawn implements CommandExecutor {
 	
@@ -28,7 +27,7 @@ public class Respawn implements CommandExecutor {
 				
 				try {
 					
-					String uuid = UUIDFetcher.getUUIDOf(args[0]).toString();
+					String uuid = Bukkit.getPlayerUniqueId(args[0]).toString();
 					
 					if(plugin.getConfig().getStringList("tote").contains(uuid)) {
 						

@@ -1,9 +1,10 @@
 package de.robinnathmann.minecraft.varo.commands;
 
+import de.robinnathmann.minecraft.varo.methods.Welten;
 import java.util.Collections;
-import java.util.Date;
 
 import org.bukkit.Bukkit;
+import de.robinnathmann.minecraft.varo.methods.Server;
 import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -37,21 +38,21 @@ public class Debug implements CommandExecutor {
 						
 						if(Main.currentbordervalue == null) {
 							
-							Main.currentbordervalue = (int) (Bukkit.getWorlds().get(0).getWorldBorder().getSize() - plugin.getConfig().getInt("worldborderdecrease"));
+							Main.currentbordervalue = (int) (Welten.spielwelt().getWorldBorder().getSize() - plugin.getConfig().getInt("worldborderdecrease"));
 							
-							double vorher = (Bukkit.getWorlds().get(0).getWorldBorder().getSize() - 1)/2;
+							double vorher = (Welten.spielwelt().getWorldBorder().getSize() - 1)/2;
 							double nacher = (Main.currentbordervalue - 1)/2;
 							double unterschied = vorher - nacher;
 							Integer unterschiedint = (int) unterschied;
 							
-							Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + "DEBUG" + " §3um §e" + unterschiedint + " §3Bl§cke innerhalb von §e10 §3Minuten verkleinert");
-							Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + "DEBUG" + " um " + unterschiedint + " Bl§cke innerhalb von 10 Minuten verkleinert");
+							Bukkit.broadcastMessage("§3Die Weltgrenze wird durch den Tod von §e" + "DEBUG" + " §3um §e" + unterschiedint + " §3Blöcke innerhalb von §e10 §3Minuten verkleinert");
+							Discord.sendBroadcast("Die Weltgrenze wird durch den Tod von " + "DEBUG" + " um " + unterschiedint + " Blöcke innerhalb von 10 Minuten verkleinert");
 							
 							for(World worlds : Bukkit.getWorlds()) {
 								
-								if(worlds.getName() != Bukkit.getWorld(plugin.getConfig().getString("wartelobby.World")).getName()) {
+								if(!Welten.istLobby(worlds)) {
 									
-									worlds.getWorldBorder().setSize(Main.currentbordervalue, 600);
+									worlds.getWorldBorder().changeSize(Main.currentbordervalue, 600 * 20L);
 									
 								}
 								
@@ -109,9 +110,7 @@ public class Debug implements CommandExecutor {
 								
 								if(args[0].equalsIgnoreCase("variable")) {
 									
-									String sdf2 = Main.sdf.format(new Date());
-									int hour = (Integer.parseInt(sdf2));
-									System.out.println(hour);
+									sender.sendMessage("§4DEBUG§7:\n§e" + Server.jetzt() + (Server.isServerOpen() ? " (offen)" : " (geschlossen)"));
 									
 								} else {
 									
@@ -157,7 +156,7 @@ public class Debug implements CommandExecutor {
 									
 									if(Main.onlinetimeatday.containsKey(p.getName())) {
 										
-										Main.onlinetimeatday.remove(p);
+										Main.onlinetimeatday.remove(p.getName());
 										Main.onlinetimeatday.put(p.getName(), i);
 										
 									}	
@@ -165,7 +164,7 @@ public class Debug implements CommandExecutor {
 								}
 								
 							} catch (NumberFormatException nfe) {
-								sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Bl§cke>");
+								sender.sendMessage("§cBitte nutze: §e/worldborderdecrease <Blöcke>");
 							}
 							
 

@@ -28,7 +28,7 @@ public class PlayerNearNoKick {
 							
 							if(players.getWorld() == allp.getWorld()) {
 								
-								if(players.getScoreboard().getPlayerTeam(players).getName() != allp.getScoreboard().getPlayerTeam(allp).getName()) {
+								if(players.getScoreboard().getPlayerTeam(players).getName().equals(allp.getScoreboard().getPlayerTeam(allp).getName()) == false) {
 									
 									abstand.put(allp.getLocation().distanceSquared(players.getLocation()), allp);
 									
@@ -52,7 +52,7 @@ public class PlayerNearNoKick {
 			if(abstand.isEmpty()) {
 				if(Main.nokick.contains(players)) {
 					Main.nokick.remove(players);
-					ActionBar.sendActionBar(players, "");
+					players.sendActionBar("");
 				}
 				return;									
 			}
@@ -71,7 +71,7 @@ public class PlayerNearNoKick {
 				
 				if(Main.nokick.contains(players)) {
 					Main.nokick.remove(players);
-					ActionBar.sendActionBar(players, "");
+					players.sendActionBar("");
 				}								
 				
 			}

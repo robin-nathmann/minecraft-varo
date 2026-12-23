@@ -1,6 +1,6 @@
 package de.robinnathmann.minecraft.varo.listeners;
 
-import org.bukkit.entity.Arrow;
+import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -27,7 +27,7 @@ public class EntityDamageByEntityListener implements Listener {
 	        	
 	    	    e.setCancelled(true);
 	    	    Player p = (Player) fishhook.getShooter();
-	    	    p.sendMessage("§cDu darfst mit einer Angel kein Schaden hinzuf§gen");
+	    	    p.sendMessage("§cDu darfst mit einer Angel kein Schaden hinzufügen");
 	    	    
 	        }
 	    }
@@ -56,8 +56,8 @@ public class EntityDamageByEntityListener implements Listener {
 				e.setCancelled(true);
 			}
 			
-			if (((e.getDamager() instanceof Arrow)) && ((e.getEntity() instanceof Player))) {			
-		        Arrow arrow = (Arrow)e.getDamager();
+			if (((e.getDamager() instanceof AbstractArrow)) && ((e.getEntity() instanceof Player))) {			
+		        AbstractArrow arrow = (AbstractArrow)e.getDamager();
 		      
 		        if(arrow.getShooter() instanceof Player) {
 		        	
@@ -75,7 +75,7 @@ public class EntityDamageByEntityListener implements Listener {
 				
 				if(schadenbekommener.getScoreboard().getPlayerTeam(schadenbekommener) != null && schadenausteilender.getScoreboard().getPlayerTeam(schadenausteilender) != null) {
 					
-					if(schadenbekommener.getScoreboard().getPlayerTeam(schadenbekommener).getName() == schadenausteilender.getScoreboard().getPlayerTeam(schadenausteilender).getName()) {
+					if(schadenbekommener.getScoreboard().getPlayerTeam(schadenbekommener).getName().equals(schadenausteilender.getScoreboard().getPlayerTeam(schadenausteilender).getName())) {
 						
 						e.setCancelled(true);
 						
@@ -85,8 +85,8 @@ public class EntityDamageByEntityListener implements Listener {
 				
 			}
 			
-			if (((e.getDamager() instanceof Arrow)) && ((e.getEntity() instanceof Player))) {			
-		        Arrow arrow = (Arrow)e.getDamager();
+			if (((e.getDamager() instanceof AbstractArrow)) && ((e.getEntity() instanceof Player))) {			
+		        AbstractArrow arrow = (AbstractArrow)e.getDamager();
 		      
 		        if(arrow.getShooter() instanceof Player) {
 		        	
@@ -101,7 +101,7 @@ public class EntityDamageByEntityListener implements Listener {
 		    	    
 					if(schadenbekommener.getScoreboard().getPlayerTeam(schadenbekommener) != null && schadenausteilender.getScoreboard().getPlayerTeam(schadenausteilender) != null) {
 						
-						if(schadenbekommener.getScoreboard().getPlayerTeam(schadenbekommener).getName()  == schadenausteilender.getScoreboard().getPlayerTeam(schadenausteilender).getName() ) {
+						if(schadenbekommener.getScoreboard().getPlayerTeam(schadenbekommener).getName().equals(schadenausteilender.getScoreboard().getPlayerTeam(schadenausteilender).getName()) ) {
 							
 							e.setCancelled(true);
 							

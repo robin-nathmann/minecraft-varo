@@ -60,7 +60,7 @@ public class BlockBreakListener implements Listener {
 									
 									e.getPlayer().sendMessage("§4Du hast deine Teamkiste abgebaut und damit die Sicherung der abgebauten Kiste entfernt");
 									Main.savedchest.remove(rightloc);
-									e.getPlayer().playSound(e.getPlayer().getLocation(), Sound.ITEM_BREAK, 1, 1);
+									e.getPlayer().playSound(e.getPlayer().getLocation(), Sound.ENTITY_ITEM_BREAK, 1, 1);
 									plugin.getConfig().set("lockchest." + rightloc, null);	
 								    plugin.saveConfig();
 									
